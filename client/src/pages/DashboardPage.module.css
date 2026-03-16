@@ -1,0 +1,316 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn var(--transition-slow) ease;
+}
+
+/* ---------- Quote Section ---------- */
+.quoteSection {
+  margin-bottom: var(--space-8);
+}
+
+.quoteCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.quoteCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-accent-gradient);
+}
+
+.quoteIcon {
+  font-size: 2rem;
+  margin-bottom: var(--space-3);
+}
+
+.quoteText {
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 3.2em;
+}
+
+.cursor {
+  font-weight: 300;
+  animation: blink 0.8s step-end infinite;
+  color: var(--color-text-accent);
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---------- Stats Bar ---------- */
+.statsBar {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.stat {
+  flex: 1;
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.statValue {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.statLabel {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  margin-top: var(--space-1);
+  display: block;
+}
+
+/* ---------- Action Buttons ---------- */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.createBtn {
+  flex-direction: column;
+  padding: var(--space-8) var(--space-6) !important;
+  font-size: 1.125rem !important;
+  border-radius: var(--radius-2xl) !important;
+  animation: pulseGlow 3s ease-in-out infinite;
+  position: relative;
+  transition: transform var(--transition-fast);
+}
+
+.createBtn:hover {
+  transform: scale(1.03);
+}
+
+.createIcon {
+  font-size: 2rem;
+  margin-bottom: var(--space-2);
+  display: block;
+}
+
+.boostBtn {
+  flex-direction: column;
+  padding: var(--space-8) var(--space-6) !important;
+  font-size: 1.125rem !important;
+  border-radius: var(--radius-2xl) !important;
+  transition: transform var(--transition-fast);
+}
+
+.boostBtn:hover {
+  transform: scale(1.03);
+}
+
+.boostIcon {
+  font-size: 2rem;
+  margin-bottom: var(--space-2);
+  display: block;
+}
+
+.boostDesc {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.8;
+  margin-top: var(--space-1);
+  display: block;
+}
+
+/* ---------- Guest Banner ---------- */
+.guestBanner {
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  gap: var(--space-4);
+}
+
+.guestBanner p {
+  font-size: 0.9375rem;
+  color: var(--color-text-accent);
+}
+
+/* ---------- Past Capsules ---------- */
+.capsuleSection {
+  margin-bottom: var(--space-8);
+}
+
+.capsuleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.capsuleHeader h2 {
+  font-size: 1.25rem;
+}
+
+/* Capsule Grid */
+.capsuleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.capsuleCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  animation: slideUp 0.4s ease both;
+}
+
+.capsuleCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.capsuleCardThumb {
+  height: 100px;
+  background: var(--color-accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.capsuleCardEmoji {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.capsuleCardBody {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.capsuleCardTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.capsuleCardDate {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.capsuleCardMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.capsuleCardViews {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.capsuleCardFav {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  padding: var(--space-1);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.capsuleCardFav:hover {
+  transform: scale(1.2);
+  color: var(--color-warning);
+}
+
+.capsuleCardFav.favActive {
+  color: var(--color-warning);
+}
+
+/* Empty state */
+.noCapsules {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+  background: var(--color-bg-glass);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-2xl);
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+}
+
+.noCapsules p {
+  margin-bottom: var(--space-4);
+  font-size: 1rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .statsBar {
+    flex-direction: column;
+  }
+
+  .guestBanner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .capsuleGrid {
+    grid-template-columns: 1fr;
+  }
+}

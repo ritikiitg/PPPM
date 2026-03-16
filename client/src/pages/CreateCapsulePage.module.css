@@ -1,0 +1,424 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeIn var(--transition-slow) ease;
+  padding-bottom: var(--space-8);
+}
+
+/* ---------- Step Indicator ---------- */
+.stepIndicator {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+  position: relative;
+}
+
+.stepIndicator::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.stepDot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg-primary);
+  color: var(--color-text-muted);
+  z-index: 1;
+  transition: all var(--transition-normal);
+}
+
+.stepActive {
+  border-color: transparent;
+  background: var(--color-accent-gradient);
+  color: white;
+  box-shadow: var(--shadow-accent);
+  transform: scale(1.15);
+}
+
+.stepComplete {
+  border-color: #10b981;
+  background: #10b981;
+  color: white;
+}
+
+/* ---------- Step Content ---------- */
+.stepContent {
+  animation: fadeIn 0.4s ease;
+}
+
+.title {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-2);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  margin-bottom: var(--space-6);
+}
+
+.section {
+  margin-bottom: var(--space-6);
+}
+
+/* ---------- Text Area ---------- */
+.textArea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+/* ---------- Transcript Preview ---------- */
+.transcriptPreview {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+}
+
+.transcriptLabel {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+/* ---------- Next Button ---------- */
+.nextBtn {
+  width: 100%;
+  margin-top: var(--space-4);
+  font-size: 1rem !important;
+}
+
+/* ---------- Chat (Conversation Step) ---------- */
+.chatArea {
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.chatMsg {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  animation: fadeIn 0.3s ease;
+}
+
+.chatUser {
+  flex-direction: row-reverse;
+}
+
+.chatAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.chatBubble {
+  max-width: 75%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.chatAi .chatBubble {
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  border-top-left-radius: var(--radius-sm);
+}
+
+.chatUser .chatBubble {
+  background: var(--color-accent-gradient);
+  color: white;
+  border-top-right-radius: var(--radius-sm);
+}
+
+.chatInputArea {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.chatInput {
+  flex: 1;
+}
+
+/* Typing dots */
+.typingDots {
+  display: flex;
+  gap: 4px;
+  padding: var(--space-1) 0;
+}
+
+.typingDots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.typingDots span:nth-child(2) { animation-delay: 0.2s; }
+.typingDots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Processing Step ---------- */
+.processingCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.progressBar {
+  height: 8px;
+  background: var(--color-bg-glass);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--color-accent-gradient);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progressFill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.progressLabel {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-6);
+}
+
+.stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto var(--space-6);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  opacity: 0.4;
+  transition: all var(--transition-normal);
+}
+
+.stageActive {
+  opacity: 1;
+  background: var(--color-bg-glass);
+}
+
+.stageComplete {
+  opacity: 0.7;
+}
+
+.stageIcon {
+  font-size: 1.25rem;
+}
+
+.stageLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  flex: 1;
+}
+
+.stageDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+.eta {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ---------- Preview Step ---------- */
+.previewCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.previewField {
+  margin-bottom: var(--space-4);
+}
+
+.previewLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.titleInput {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.narrativeBox {
+  padding: var(--space-4);
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-4);
+}
+
+.mediaSegment {
+  margin: var(--space-3) 0;
+}
+
+.mediaSegment img,
+.mediaSegment video {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.mediaSegment audio {
+  width: 100%;
+}
+
+.mediaCaption {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.narrativePara {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+.narrativePara + .narrativePara {
+  margin-top: var(--space-3);
+}
+
+.actionPrompts {
+  margin-top: var(--space-4);
+}
+
+.actionPrompts h4 {
+  font-size: 1rem;
+  margin-bottom: var(--space-3);
+}
+
+.actionItem {
+  padding: var(--space-3) var(--space-4);
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.previewActions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.saveBtn {
+  flex: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .stepIndicator {
+    gap: var(--space-4);
+  }
+
+  .stepDot {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+
+  .chatBubble {
+    max-width: 85%;
+  }
+
+  .previewActions {
+    flex-direction: column;
+  }
+}

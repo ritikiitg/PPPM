@@ -1,0 +1,55 @@
+# ------------------------------
+# Root
+# ------------------------------
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.pid
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+client/dist/
+server/dist/
+
+# Runtime / cache
+coverage/
+.cache/
+.vite/
+tmp/
+temp/
+.run/
+
+# Prisma / local DB
+server/dev.db
+server/dev.db-journal
+server/prisma/dev.db
+server/prisma/dev.db-journal
+
+# Local uploads (fallback storage)
+uploads/
+server/uploads/
+
+# Requested planning files (do not track)
+plan.json
+task.md
+idea.md

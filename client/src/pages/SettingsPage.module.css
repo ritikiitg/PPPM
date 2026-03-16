@@ -1,0 +1,250 @@
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn var(--transition-slow) ease;
+}
+
+.pageTitle {
+  margin-bottom: var(--space-6);
+  font-size: 1.5rem;
+}
+
+/* ---------- Status Messages ---------- */
+.message {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+
+.messageSuccess {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+}
+
+.messageError {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+  backdrop-filter: blur(8px);
+}
+
+.cardTitle {
+  font-size: 1.125rem;
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Language Grid ---------- */
+.langGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.langBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-glass);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.langBtn:hover {
+  border-color: var(--color-text-accent);
+  transform: translateY(-1px);
+}
+
+.langActive {
+  background: var(--color-accent-gradient);
+  color: white;
+  border-color: transparent;
+}
+
+.langFlag {
+  font-size: 1.125rem;
+}
+
+/* ---------- Setting Rows ---------- */
+.settingRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) 0;
+}
+
+.settingRow + .settingRow {
+  border-top: 1px solid var(--color-border);
+}
+
+.settingLabel {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.settingDesc {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.btnGroup {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---------- Sessions ---------- */
+.sessionsSection {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.sessionsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.sessionsHeader h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.sessionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sessionItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  animation: slideUp 0.3s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sessionInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.sessionDevice {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.currentBadge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  background: var(--color-accent-gradient);
+  color: white;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  margin-left: var(--space-2);
+  font-weight: 600;
+}
+
+.sessionDate {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.sessionLoading {
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.noSessions {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-4);
+}
+
+/* ---------- Danger Zone ---------- */
+.dangerCard {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.dangerDesc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  line-height: 1.5;
+}
+
+.deleteForm {
+  margin-top: var(--space-3);
+}
+
+.deleteInstructions {
+  font-size: 0.8125rem;
+  color: var(--color-negative);
+  margin-bottom: var(--space-2);
+}
+
+.deleteActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .settingRow {
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: center;
+  }
+
+  .btnGroup {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .sessionsHeader {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .langGrid {
+    justify-content: center;
+  }
+}

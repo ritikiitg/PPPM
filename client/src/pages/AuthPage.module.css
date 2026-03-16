@@ -1,0 +1,337 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Brand Panel ---------- */
+.brandPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+}
+
+.brandContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--space-8);
+  max-width: 400px;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-2xl);
+  filter: drop-shadow(0 0 20px var(--color-accent-glow));
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: var(--space-6);
+}
+
+.brandTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-4);
+}
+
+.brandTagline {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.orbContainer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orb1, .orb2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.orb1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(99, 102, 241, 0.15);
+  top: -80px;
+  right: -80px;
+  animation: orbFloat1 12s ease-in-out infinite;
+}
+
+.orb2 {
+  width: 250px;
+  height: 250px;
+  background: rgba(139, 92, 246, 0.12);
+  bottom: -60px;
+  left: -60px;
+  animation: orbFloat2 15s ease-in-out infinite;
+}
+
+.themeBtn {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 3;
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.themeBtn:hover {
+  background: var(--color-bg-glass-hover);
+}
+
+/* ---------- Form Panel ---------- */
+.formPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+}
+
+.formWrapper {
+  width: 100%;
+  max-width: 420px;
+  animation: fadeIn var(--transition-slow) ease;
+}
+
+.formTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+}
+
+.errorBanner {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--color-negative);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-4);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.togglePw {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: var(--space-1);
+}
+
+.strengthBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.strengthTrack {
+  flex: 1;
+  height: 4px;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.strengthFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base), background var(--transition-base);
+}
+
+.strengthLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Login Extras ---------- */
+.loginExtras {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  accent-color: var(--color-accent-primary);
+}
+
+.linkBtn {
+  background: none;
+  border: none;
+  color: var(--color-accent-primary);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+  font-family: var(--font-sans);
+}
+
+.linkBtn:hover {
+  color: var(--color-accent-secondary);
+}
+
+/* ---------- Captcha ---------- */
+.captcha {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  transition: all var(--transition-fast);
+}
+
+.captcha:hover {
+  border-color: var(--color-border-hover);
+}
+
+.captchaChecked {
+  border-color: var(--color-positive);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.captcha input {
+  display: none;
+}
+
+.captchaBox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--color-positive);
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.captchaChecked .captchaBox {
+  border-color: var(--color-positive);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* ---------- Divider ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ---------- OAuth & Guest ---------- */
+.oauthBtn {
+  width: 100%;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.guestBtn {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Mode Switch ---------- */
+.modeSwitch {
+  text-align: center;
+  margin-top: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .brandPanel {
+    padding: var(--space-8) var(--space-6);
+    min-height: auto;
+  }
+
+  .brandContent {
+    padding: var(--space-4);
+  }
+
+  .brandTitle {
+    font-size: 1.75rem;
+  }
+
+  .formPanel {
+    padding: var(--space-6) var(--space-4);
+  }
+}

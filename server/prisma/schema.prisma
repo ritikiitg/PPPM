@@ -1,0 +1,280 @@
+// Prisma Schema for PPPM — 13 Models
+// Using SQLite for dev, PostgreSQL for production
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ================================
+// AUTH & USER
+// ================================
+
+model User {
+  id            String    @id @default(uuid())
+  email         String?   @unique
+  username      String?   @unique
+  name          String?
+  passwordHash  String?
+  locale        String    @default("en")
+  themeMode     String    @default("system")
+  twoFaEnabled  Boolean   @default(false)
+  twoFaSecret   String?
+  deletionRequestedAt DateTime?
+  deletionScheduledAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  identities          AuthIdentity[]
+  sessions             Session[]
+  otpChallenges        OtpChallenge[]
+  capsules             MemoryCapsule[]
+  supportTickets       SupportTicket[]
+  reminderPreference   ReminderPreference?
+  reminderSchedules    ReminderSchedule[]
+  notificationDeliveries NotificationDelivery[]
+  consentEvents        NotificationConsentEvent[]
+  auditLogs            AuditLog[]
+  processingJobs       ProcessingJob[]
+}
+
+model AuthIdentity {
+  id              String   @id @default(uuid())
+  userId          String
+  provider        String   // EMAIL_PASSWORD | GOOGLE | GUEST
+  providerUserId  String   // email for EMAIL_PASSWORD, googleId for GOOGLE, generated for GUEST
+  createdAt       DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+}
+
+model Session {
+  id               String    @id @default(uuid())
+  userId           String
+  refreshTokenHash String
+  tokenFamilyId    String
+  deviceName       String?
+  deviceType       String?
+  ipHash           String?
+  geoApprox        String?
+  rememberMe       Boolean   @default(false)
+  lastActiveAt     DateTime  @default(now())
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenFamilyId])
+}
+
+model OtpChallenge {
+  id          String   @id @default(uuid())
+  userId      String?
+  email       String
+  purpose     String   // LOGIN_RECOVERY | PASSWORD_RESET | EMAIL_VERIFY
+  otpHash     String
+  attempts    Int      @default(0)
+  maxAttempts Int      @default(5)
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([email, purpose])
+}
+
+// ================================
+// CORE — MEMORY CAPSULES
+// ================================
+
+model MemoryCapsule {
+  id          String   @id @default(uuid())
+  userId      String
+  title       String?
+  status      String   @default("DRAFT") // DRAFT | PROCESSING | READY | FAILED
+  language    String   @default("en")
+  isFavorite  Boolean  @default(false)
+  viewCount   Int      @default(0)
+  narrative   String?  // JSON string of narrative scenes
+  actionPrompts String? // JSON string of action prompts
+  summary     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media     MediaAsset[]
+  jobs      ProcessingJob[]
+
+  @@index([userId, createdAt])
+  @@index([userId, isFavorite])
+  @@index([userId, viewCount])
+}
+
+model MediaAsset {
+  id          String   @id @default(uuid())
+  capsuleId   String
+  type        String   // IMAGE | VIDEO | AUDIO | GENERATED_IMAGE
+  storageUri  String
+  sizeBytes   Int      @default(0)
+  mimeType    String?
+  createdAt   DateTime @default(now())
+
+  capsule MemoryCapsule @relation(fields: [capsuleId], references: [id], onDelete: Cascade)
+
+  @@index([capsuleId])
+}
+
+// ================================
+// SUPPORT
+// ================================
+
+model SupportTicket {
+  id          String    @id @default(uuid())
+  userId      String
+  priority    String    @default("LOW") // LOW | MEDIUM | HIGH | CRITICAL
+  status      String    @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED | CLOSED
+  subject     String
+  description String?
+  reason      String?   // Escalation reason
+  severity    String?   // Escalation severity
+  slaDeadline DateTime?
+  assignedTo  String?   // support@pppm.app or security@pppm.app
+  aiAttempts  Int       @default(0)
+  resolvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+}
+
+// ================================
+// REMINDERS & NOTIFICATIONS
+// ================================
+
+model ReminderPreference {
+  id          String  @id @default(uuid())
+  userId      String  @unique
+  timezone    String  @default("UTC")
+  quietStart  String? // HH:MM format
+  quietEnd    String? // HH:MM format
+  dailyCap    Int     @default(5)
+  webPush     Boolean @default(true)
+  email       Boolean @default(false)
+  optOutAll   Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ReminderSchedule {
+  id            String    @id @default(uuid())
+  userId        String
+  kind          String    // MANUAL | SMART
+  messageType   String    @default("MEMORY_BOOST") // POSITIVE_THOUGHT | MEMORY_BOOST | EVENT_PREP
+  scheduledAt   DateTime?
+  rrule         String?   // iCal RRULE for recurring
+  smartReason   String?   // Why this reminder was suggested
+  enabled       Boolean   @default(true)
+  snoozedUntil  DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deliveries    NotificationDelivery[]
+
+  @@index([userId])
+  @@index([scheduledAt])
+}
+
+model NotificationDelivery {
+  id               String    @id @default(uuid())
+  userId           String
+  scheduleId       String?
+  channel          String    // WEB_PUSH | IN_APP | EMAIL
+  status           String    @default("PENDING") // PENDING | SENT | FAILED | SNOOZED | DISMISSED
+  whyThisReminder  String?
+  sentAt           DateTime?
+  readAt           DateTime?
+  createdAt        DateTime  @default(now())
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  schedule ReminderSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+model NotificationConsentEvent {
+  id       String   @id @default(uuid())
+  userId   String
+  channel  String   // WEB_PUSH | EMAIL
+  action   String   // GRANTED | DENIED | REVOKED
+  source   String?  // e.g., "settings_page", "onboarding_prompt"
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ================================
+// PROCESSING
+// ================================
+
+model ProcessingJob {
+  id              String    @id @default(uuid())
+  capsuleId       String
+  userId          String
+  idempotencyKey  String    @unique
+  jobType         String    @default("CAPSULE_GENERATION")
+  status          String    @default("QUEUED") // QUEUED | RUNNING | COMPLETED | FAILED | DEAD_LETTER
+  stage           String    @default("UPLOADING") // UPLOADING | UNDERSTANDING | PLANNING | GENERATING | FINALIZING
+  etaSeconds      Int?
+  retryCount      Int       @default(0)
+  maxRetries      Int       @default(3)
+  lastError       String?
+  completedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  capsule MemoryCapsule @relation(fields: [capsuleId], references: [id], onDelete: Cascade)
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([capsuleId])
+  @@index([userId])
+  @@index([status])
+}
+
+// ================================
+// AUDIT
+// ================================
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String   // LOGIN | LOGOUT | PASSWORD_CHANGE | SESSION_REVOKE | ACCOUNT_DELETE | etc.
+  entityType String?  // User | Session | MemoryCapsule | etc.
+  entityId   String?
+  ipHash     String?
+  metadata   String?  // JSON string for additional data
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}

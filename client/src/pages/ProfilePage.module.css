@@ -1,0 +1,158 @@
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn var(--transition-slow) ease;
+}
+
+.pageTitle {
+  margin-bottom: var(--space-6);
+  font-size: 1.5rem;
+}
+
+/* ---------- Status Messages ---------- */
+.message {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+
+.messageSuccess {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+}
+
+.messageError {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+  backdrop-filter: blur(8px);
+}
+
+.cardTitle {
+  font-size: 1.125rem;
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Profile Header ---------- */
+.profileHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--color-bg-card), 0 0 0 5px rgba(99, 102, 241, 0.3);
+}
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.userEmail {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Edit Form ---------- */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.fieldLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.field {
+  margin-bottom: var(--space-3);
+}
+
+.editActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Settings Row ---------- */
+.settingRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) 0;
+}
+
+.settingRow + .settingRow {
+  border-top: 1px solid var(--color-border);
+}
+
+.settingLabel {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.btnGroup {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---------- Password Form ---------- */
+.passwordForm {
+  margin-top: var(--space-3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .profileHeader {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .settingRow {
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: center;
+  }
+
+  .btnGroup {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
